@@ -1,7 +1,17 @@
+import type { Metadata } from 'next'
 import { connection } from 'next/server'
 
 import MarkdownPage from '@/components/markdown-page'
 import { getNote } from '@/server/db/notes'
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>
+}): Promise<Metadata> {
+  const note = await getNote(Number((await params).id))
+  return { title: note?.title ?? 'oops' }
+}
 
 export default async function NotePage({
   params,
